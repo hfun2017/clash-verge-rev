@@ -1,5 +1,5 @@
 import { alpha, Box, Button, LinearProgress } from '@mui/material'
-import type { Update } from '@tauri-apps/plugin-updater'
+import type { Update } from '@/services/update'
 import { useLockFn } from 'ahooks'
 import type { Ref } from 'react'
 import { lazy, Suspense, useImperativeHandle, useMemo, useState } from 'react'

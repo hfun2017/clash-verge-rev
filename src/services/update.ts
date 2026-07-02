@@ -1,13 +1,14 @@
-import {
-  check,
-  type CheckOptions,
-  type Update,
-} from '@tauri-apps/plugin-updater'
+// tauri-plugin-updater is not registered in this fork, so there is no
+// download/install path; the check below always reports no update.
+export type CheckOptions = Record<string, unknown>
 
-// The plugin's version comparator is overridden in src-tauri/src/lib.rs, so an update
-// returned by `check` is already installable and needs no extra filtering here.
-export const checkForUpdate = async (
-  options?: CheckOptions,
-): Promise<Update | null> => {
-  return check(options ?? {})
+export type Update = {
+  version: string
+  body?: string
+  rawJson?: Record<string, unknown> | null
+  close?: () => Promise<void>
 }
+
+export const checkForUpdate = async (
+  _options?: CheckOptions,
+): Promise<Update | null> => null
