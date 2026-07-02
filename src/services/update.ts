@@ -2,11 +2,16 @@
 // download/install path; the check below always reports no update.
 export type CheckOptions = Record<string, unknown>
 
+// Mirrors @tauri-apps/plugin-updater Update. We never populate these, but the
+// UI reads `.available` / `.body` / calls `.downloadAndInstall(cb)` after a
+// successful check, so the stub must satisfy the same field contract.
 export type Update = {
+  available: boolean
   version: string
   body?: string
   rawJson?: Record<string, unknown> | null
   close?: () => Promise<void>
+  downloadAndInstall?: (onEvent?: (event: DownloadEvent) => void) => Promise<void>
 }
 
 export const checkForUpdate = async (
