@@ -545,9 +545,9 @@ const resolveServicePermission = async () => {
 
 // Other resources
 const SERVICE_BINARIES = [
-  'clash-verge-service',
-  'clash-verge-service-install',
-  'clash-verge-service-uninstall',
+  'nethelper-service',
+  'nethelper-service-install',
+  'nethelper-service-uninstall',
 ]
 
 function serviceFileInfo(name) {

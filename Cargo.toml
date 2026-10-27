@@ -17,6 +17,7 @@ members = [
   "crates/clash-verge-profile",
   "crates/clash-verge-backup-archive",
 ]
+exclude = ["src-tauri/vendor/clash-verge-service-ipc"]
 resolver = "2"
 
 [profile.release]
