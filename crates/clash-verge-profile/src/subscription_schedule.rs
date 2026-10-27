@@ -1,6 +1,9 @@
 use super::PrfItem;
 use std::time::Duration;
 
+/// Auto-update enabled without an explicit interval still schedules at the enforced floor.
+pub const MIN_UPDATE_INTERVAL_MINUTES: u64 = 1440;
+
 /// Scheduling policy for a Profile, independent of the task queue and clock.
 #[derive(Debug, PartialEq, Eq)]
 pub struct SubscriptionSchedule {
@@ -11,7 +14,10 @@ pub struct SubscriptionSchedule {
 impl SubscriptionSchedule {
     pub fn for_profile(item: &PrfItem, initializing: bool, now: i64) -> Option<Self> {
         let option = item.option.as_ref()?;
-        let interval = option.update_interval.filter(|interval| *interval > 0)?;
+        let interval = option
+            .update_interval
+            .filter(|interval| *interval > 0)
+            .unwrap_or(MIN_UPDATE_INTERVAL_MINUTES);
         if !option.allow_auto_update.unwrap_or(true) {
             return None;
         }

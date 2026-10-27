@@ -406,7 +406,7 @@ mod tests {
     }
 
     #[test]
-    fn timer_map_only_contains_enabled_profiles_with_positive_intervals() {
+    fn timer_map_only_contains_enabled_profiles() {
         let items = vec![
             remote_profile("enabled", Some(true), Some(30)),
             remote_profile("disabled", Some(false), Some(30)),
@@ -417,9 +417,13 @@ mod tests {
 
         let map = Timer::gen_map_from_items(&items, false);
 
-        assert_eq!(map.len(), 2);
+        let minimum = crate::constants::profile::MIN_UPDATE_INTERVAL;
+        assert_eq!(map.len(), 4);
+        assert!(!map.contains_key("disabled"));
         assert_eq!(map.get("enabled").map(|s| s.interval_minutes), Some(30));
         assert_eq!(map.get("missing-flag").map(|s| s.interval_minutes), Some(30));
+        assert_eq!(map.get("zero-interval").map(|s| s.interval_minutes), Some(minimum));
+        assert_eq!(map.get("missing-interval").map(|s| s.interval_minutes), Some(minimum));
     }
 
     #[test]
