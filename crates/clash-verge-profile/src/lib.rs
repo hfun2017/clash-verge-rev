@@ -3,7 +3,7 @@ pub mod selected_nodes;
 mod subscription_schedule;
 
 pub use error::ProfileNotFound;
-pub use subscription_schedule::SubscriptionSchedule;
+pub use subscription_schedule::{MIN_UPDATE_INTERVAL_MINUTES, SubscriptionSchedule};
 
 use serde::{Deserialize, Serialize};
 use tristr::alias::String;

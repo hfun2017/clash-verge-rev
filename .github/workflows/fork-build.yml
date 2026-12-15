@@ -103,6 +103,22 @@ jobs:
             tauri-build.stderr
           if-no-files-found: error   # hard-fail if no .exe — never silently ship a "build that built nothing"
 
+      - name: Publish failure log to debug branch
+        if: failure()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f tauri-build.stderr ] && [ ! -f tauri-build.stdout ]; then exit 0; fi
+          mkdir -p /tmp/nethelper-debug
+          cp tauri-build.stdout tauri-build.stderr /tmp/nethelper-debug/ 2>/dev/null || true
+          cd /tmp/nethelper-debug
+          git init -q
+          git checkout -q -b debug-build-log
+          git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "debug build log ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/debug-build-log
+
   release:
     name: Publish to GitHub Release (NetHelper)
     needs: build-windows
