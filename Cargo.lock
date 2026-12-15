@@ -1088,100 +1088,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
 
 [[package]]
-name = "clash-verge"
-version = "2.6.0-rc"
-dependencies = [
- "aes-gcm",
- "anyhow",
- "arc-swap",
- "async-trait",
- "backon",
- "base64 0.23.1",
- "bytes",
- "chrono",
- "clash-verge-backup-archive",
- "clash-verge-config-render",
- "clash-verge-draft",
- "clash-verge-i18n",
- "clash-verge-limiter",
- "clash-verge-logging",
- "clash-verge-media-unlock",
- "clash-verge-profile",
- "clash-verge-profile-script",
- "clash-verge-proxy-view",
- "clash-verge-runtime-bundle",
- "clash-verge-signal",
- "clash-verge-subscription",
- "clash-verge-task",
- "clash_verge_service_ipc",
- "dark-light",
- "deelevate",
- "dirs 7.0.0",
- "dunce",
- "flate2",
- "futures",
- "gethostname",
- "getrandom 0.4.4",
- "gtk",
- "http-body-util",
- "libc",
- "log",
- "nanoid",
- "network-interface",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "open",
- "parking_lot 0.13.0",
- "percent-encoding",
- "quick-xml 0.42.0",
- "reqwest 0.13.5",
- "reqwest_dav",
- "rfd",
- "runas",
- "rustls",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "sha2 0.11.2",
- "socket2",
- "specta",
- "specta-typescript",
- "sysproxy 0.7.3",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-clash-verge-sysinfo",
- "tauri-plugin-clipboard-manager",
- "tauri-plugin-deep-link",
- "tauri-plugin-devtools",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-http",
- "tauri-plugin-mihomo",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-shell",
- "tauri-plugin-updater",
- "tauri-plugin-wdio-webdriver",
- "tauri-plugin-window-state",
- "tauri-specta",
- "tokio",
- "tokio-rustls",
- "tokio-util",
- "tracing",
- "tristr",
- "warp",
- "webpki-roots",
- "windows 0.101.0",
- "windows-service",
- "windows-sys 0.101.0",
- "winreg 0.56.0",
- "zip",
-]
-
-[[package]]
 name = "clash-verge-backup-archive"
 version = "0.1.0"
 dependencies = [
@@ -1336,17 +1242,26 @@ name = "clash_verge_service_ipc"
 version = "2.8.2"
 dependencies = [
  "anyhow",
+ "flexi_logger",
+ "http",
  "kode-bridge",
  "libc",
  "log",
+ "nix 0.32.0",
  "once_cell",
+ "parking_lot 0.13.0",
  "serde",
  "serde_json",
+ "serial_test",
  "sha2 0.11.2",
  "strum",
  "strum_macros",
  "sysproxy 0.7.2",
+ "system-configuration 0.8.0",
  "tokio",
+ "tracing",
+ "tracing-estuary",
+ "tracing-subscriber",
  "url",
  "windows-service",
  "windows-sys 0.61.2",
@@ -3409,7 +3324,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "socket2",
- "system-configuration",
+ "system-configuration 0.7.0",
  "tokio",
  "tower-service",
  "tracing",
@@ -4453,6 +4368,100 @@ dependencies = [
  "quote",
  "serde",
  "syn 1.0.109",
+]
+
+[[package]]
+name = "nethelper"
+version = "2.6.0-rc"
+dependencies = [
+ "aes-gcm",
+ "anyhow",
+ "arc-swap",
+ "async-trait",
+ "backon",
+ "base64 0.23.1",
+ "bytes",
+ "chrono",
+ "clash-verge-backup-archive",
+ "clash-verge-config-render",
+ "clash-verge-draft",
+ "clash-verge-i18n",
+ "clash-verge-limiter",
+ "clash-verge-logging",
+ "clash-verge-media-unlock",
+ "clash-verge-profile",
+ "clash-verge-profile-script",
+ "clash-verge-proxy-view",
+ "clash-verge-runtime-bundle",
+ "clash-verge-signal",
+ "clash-verge-subscription",
+ "clash-verge-task",
+ "clash_verge_service_ipc",
+ "dark-light",
+ "deelevate",
+ "dirs 7.0.0",
+ "dunce",
+ "flate2",
+ "futures",
+ "gethostname",
+ "getrandom 0.4.4",
+ "gtk",
+ "http-body-util",
+ "libc",
+ "log",
+ "nanoid",
+ "network-interface",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "open",
+ "parking_lot 0.13.0",
+ "percent-encoding",
+ "quick-xml 0.42.0",
+ "reqwest 0.13.5",
+ "reqwest_dav",
+ "rfd",
+ "runas",
+ "rustls",
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "sha2 0.11.2",
+ "socket2",
+ "specta",
+ "specta-typescript",
+ "sysproxy 0.7.3",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-clash-verge-sysinfo",
+ "tauri-plugin-clipboard-manager",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-devtools",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-http",
+ "tauri-plugin-mihomo",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-shell",
+ "tauri-plugin-updater",
+ "tauri-plugin-wdio-webdriver",
+ "tauri-plugin-window-state",
+ "tauri-specta",
+ "tokio",
+ "tokio-rustls",
+ "tokio-util",
+ "tracing",
+ "tristr",
+ "warp",
+ "webpki-roots",
+ "windows 0.101.0",
+ "windows-service",
+ "windows-sys 0.101.0",
+ "winreg 0.56.0",
+ "zip",
 ]
 
 [[package]]
@@ -6605,6 +6614,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "serial_test"
+version = "4.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6df5ed973ad8d834e09f824f9e9f449af6b9a3745f78dec7cc752770bd3bf11"
+dependencies = [
+ "futures-executor",
+ "futures-util",
+ "log",
+ "once_cell",
+ "parking_lot 0.12.5",
+ "serial_test_derive",
+]
+
+[[package]]
+name = "serial_test_derive"
+version = "4.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a22144e767da4ddd8416dbf383700542ffd8a5dc493dfecedfe1fe3ad03c98ae"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.5",
+]
+
+[[package]]
 name = "serialize-to-javascript"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7076,7 +7110,7 @@ source = "git+https://github.com/clash-verge-rev/sysproxy-rs.git?rev=2c9d0a53805
 dependencies = [
  "log",
  "serde",
- "system-configuration",
+ "system-configuration 0.7.0",
  "thiserror 2.0.21",
  "url",
  "which 8.0.5",
@@ -7092,7 +7126,7 @@ source = "git+https://github.com/clash-verge-rev/sysproxy-rs.git?rev=995ad8130bc
 dependencies = [
  "iptools",
  "log",
- "system-configuration",
+ "system-configuration 0.7.0",
  "thiserror 2.0.21",
  "tokio",
  "url",
@@ -7110,6 +7144,17 @@ checksum = "a13f3d0daba03132c0aa9767f98351b3488edc2c100cda2d2ec2b04f3d8d3c8b"
 dependencies = [
  "bitflags 2.13.2",
  "core-foundation 0.9.4",
+ "system-configuration-sys",
+]
+
+[[package]]
+name = "system-configuration"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "501336eb7ba9e417300a6a0fa985721065467aa83a6dcf0422a8e43e4c0328fa"
+dependencies = [
+ "bitflags 2.13.2",
+ "core-foundation 0.10.1",
  "system-configuration-sys",
 ]
 
