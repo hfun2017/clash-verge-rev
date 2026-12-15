@@ -1,5 +1,7 @@
 // tauri-plugin-updater is not registered in this fork, so there is no
 // download/install path; the check below always reports no update.
+import type { DownloadEvent } from '@/services/bindings'
+
 export type CheckOptions = Record<string, unknown>
 
 // Mirrors @tauri-apps/plugin-updater Update. We never populate these, but the

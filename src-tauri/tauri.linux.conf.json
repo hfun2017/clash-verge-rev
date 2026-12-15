@@ -25,11 +25,11 @@
       }
     },
     "externalBin": [
-      "./sidecar/clash-verge-service",
-      "./sidecar/clash-verge-service-install",
-      "./sidecar/clash-verge-service-uninstall",
-      "./sidecar/verge-mihomo",
-      "./sidecar/verge-mihomo-alpha"
+      "./sidecar/nethelper-service",
+      "./sidecar/nethelper-service-install",
+      "./sidecar/nethelper-service-uninstall",
+      "./sidecar/nethelper-mihomo",
+      "./sidecar/nethelper-mihomo-alpha"
     ]
   }
 }

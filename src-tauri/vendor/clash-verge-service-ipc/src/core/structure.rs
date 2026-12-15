@@ -4,7 +4,7 @@ use serde_json::Value;
 use sha2::{Digest as _, Sha256};
 
 pub const OWNER_TOKEN_FILE_NAME: &str = ".nethelper-service-owner-token";
-pub const SERVICE_PROTOCOL_HEADER: &str = "X-Clash-Verge-Service-Protocol";
+pub const SERVICE_PROTOCOL_HEADER: &str = "X-NetHelper-Service-Protocol";
 pub const SESSION_TOKEN_HEX_LEN: usize = 64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

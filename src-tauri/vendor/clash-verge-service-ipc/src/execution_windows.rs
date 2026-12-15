@@ -108,7 +108,7 @@ mod tests {
     #[test]
     fn service_absence_can_be_confirmed_without_installing_a_service() {
         let name = format!(
-            "clash-verge-absent-probe-{}-{}",
+            "nethelper-absent-probe-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
